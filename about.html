@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AgriSmart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --primary: #2ecc71;
+            --dark: #27ae60;
+            --text: #333;
+            --bg: #f9fbf9;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 24px; font-weight: 700; color: var(--primary); }
+        .logo i { margin-right: 8px; }
+
+        .nav-links a {
+            margin-left: 30px;
+            font-weight: 500;
+            color: #555;
+            transition: 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        
+        .btn-login {
+            background: var(--primary);
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-login:hover { background: var(--dark); }
+
+        /* --- HERO --- */
+        .page-header {
+            background: linear-gradient(135deg, #eafff2 0%, #ffffff 100%);
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .page-header h1 { font-size: 42px; color: #2c3e50; margin-bottom: 10px; }
+        .page-header p { font-size: 18px; color: #666; max-width: 600px; margin: 0 auto; }
+
+        /* --- CONTENT SECTION (Mission & Vision) --- */
+        .content-section {
+            padding: 60px 50px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .row {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 80px; /* Space between Mission and Vision */
+        }
+
+        .text-col { flex: 1; }
+        .img-col { flex: 1; display: flex; justify-content: center; }
+
+        .img-col i { font-size: 150px; color: #d4edda; }
+
+        h2 { color: var(--dark); margin-bottom: 15px; }
+        p { line-height: 1.6; color: #555; margin-bottom: 20px; }
+
+        .stats { display: flex; gap: 20px; }
+        .stat-box {
+            background: white; padding: 15px 25px; border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; min-width: 100px;
+        }
+        .stat-box strong { display: block; font-size: 24px; color: var(--primary); }
+        .stat-box span { font-size: 14px; color: #777; }
+
+        /* --- TEAM SECTION (5 IN A ROW) --- */
+        .team-section {
+            background: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        /* Container for the single row */
+        .team-row {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: center;
+            align-items: stretch;
+            gap: 15px;
+            max-width: 1400px; 
+            margin: 0 auto;
+        }
+
+        /* The Card Style */
+        .team-card {
+            background: white;
+            border-radius: 15px;
+            border: 1px solid #eee;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+            
+            /* Smart Sizing: Uses percentage to fit 5 items perfectly */
+            flex: 1 1 18%; /* Grow, Shrink, Basis ~18% */
+            min-width: 200px; /* Prevents them from getting too squished */
+            max-width: 250px; /* Prevents them from getting too big */
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border-color: var(--primary);
+        }
+
+        .team-img {
+            width: 80px;
+            height: 80px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #999;
+        }
+
+        .team-card h3 { 
+            margin: 5px 0; 
+            color: #333; 
+            font-size: 18px; 
+            font-weight: 700;
+        }
+        
+        .team-card p { 
+            color: var(--primary); 
+            font-weight: 600; 
+            font-size: 13px; 
+            margin: 5px 0 0 0; 
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-seedling"></i>NextGen AgriSupport</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#features">Features</a>
+            <a href="index.html#demo">Live Demo</a>
+            <a href="about.html" class="active">About Us</a>
+            <a href="login.html" class="btn-login">Login</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Cultivating the Future</h1>
+        <p>Bridging the gap between traditional farming and modern technology.</p>
+    </header>
+
+    <section class="content-section">
+        
+        <div class="row">
+            <div class="text-col">
+                <h2>Our Mission</h2>
+                <p>Farmers are the backbone of our nation. NextGen AgriSupport provides accessible, AI-powered tools that help farmers identify crop diseases early, understand weather patterns, and get fair market prices.</p>
+                <div class="stats">
+                    <div class="stat-box"><strong>5,000+</strong> <span>Farmers</span></div>
+                    <div class="stat-box"><strong>98%</strong> <span>Accuracy</span></div>
+                </div>
+            </div>
+            <div class="img-col">
+                <i class="fas fa-hands-helping"></i>
+            </div>
+        </div>
+
+        <div class="row" style="flex-direction: row-reverse;">
+            <div class="text-col">
+                <h2>Our Vision</h2>
+                <p>
+                    We envision a future where technology is not a luxury, but a basic tool for every farmer in India.
+                    By democratizing access to Artificial Intelligence, we aim to increase crop yields, reduce waste,
+                    and ensure food security for generations to come.
+                </p>
+            </div>
+            <div class="img-col">
+                <i class="fas fa-eye"></i>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="team-section">
+        <h2>Meet the Minds Behind AgriSmart</h2>
+        <p style="margin-bottom: 40px;">A group of passionate engineering students dedicated to solving real-world problems.</p>
+
+        <div class="team-row">
+            
+            <div class="team-card">
+                <div class="team-img"><i class="fas fa-user"></i></div>
+                <h3>Shiv Patel</h3>
+                <p>Founder & Lead</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-img"><i class="fas fa-user"></i></div>
+                <h3>Man Rabari</h3>
+                <p>Team Leader</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-img"><i class="fas fa-user"></i></div>
+                <h3>Vaibhav Patel</h3>
+                <p>Project Lead</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-img"><i class="fas fa-user"></i></div>
+                <h3>Dhruv Patel</h3>
+                <p>AI Specialist</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-img"><i class="fas fa-user"></i></div>
+                <h3>Kunjan Patel</h3>
+                <p>UI/UX Designer</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 AgriSmart. Built for Indian Farmers 🇮🇳</p>
+    </footer>
+
+</body>
+</html>

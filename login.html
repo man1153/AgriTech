@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NextGen AgriSupport</title>
+    <style>
+        /* Styling for the Back Button */
+.back-home-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    
+    /* Box Shape & Color */
+    background-color: #ffffff;
+    color: #555;
+    padding: 10px 20px;
+    border-radius: 30px; /* Makes it pill-shaped */
+    border: 1px solid #e0e0e0; /* Subtle border */
+    
+    /* Text Styling */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    /* Smooth Animation */
+    transition: all 0.3s ease;
+    
+    /* Initial Shadow */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* Glow Effect on Hover/Touch */
+.back-home-btn:hover {
+    color: #28a745; /* Text turns green */
+    border-color: #28a745; /* Border turns green */
+    transform: translateY(-2px); /* Button lifts up */
+    
+    /* Green Glow Shadow */
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+            /* Important: position relative allows absolute children to position correctly if needed, 
+               though strictly for body it defaults to viewport */
+            position: relative; 
+        }
+
+        /* --- NEW CSS FOR BACK BUTTON --- */
+        .back-home-btn {
+            position: absolute; /* Takes it out of the flex flow */
+            top: 20px;          /* Distance from top */
+            left: 20px;         /* Distance from left */
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .back-home-btn:hover {
+            color: #28a745; /* Turns green on hover */
+        }
+        /* ------------------------------- */
+
+        .container {
+            background-color: #fff;
+            width: 400px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #28a745; 
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: #28a745;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #28a745;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #218838;
+        }
+
+        .toggle-link {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .toggle-link a {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .toggle-link a:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+        
+        .leaf-icon {
+            width: 24px;
+            height: 24px;
+            fill: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-home-btn">
+        ← Back to Home
+    </a>
+    <div class="container">
+        <div class="logo">
+            <svg class="leaf-icon" viewBox="0 0 24 24">
+                <path d="M17,8C8,10,5.9,16.17,3.82,21.34L5.71,22l1-2.3A4.49,4.49,0,0,0,8,20C19,20,22,3,22,3,21,5,14,5.25,9,6.25S2,11.5,2,13.5a6.22,6.22,0,0,0,1.75,3.75C7,13,11,9,17,8Z"/>
+            </svg>
+            NextGen AgriSupport
+        </div>
+        
+        <div id="login-form">
+            <p class="subtitle">Welcome back! Please login to your account.</p>
+            
+            <form action="#">
+                <div class="input-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="farmer@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+
+            <p class="toggle-link">
+                Don't have an account? <a href="#" onclick="toggleForm()">Sign Up</a>
+            </p>
+        </div>
+
+        <div id="signup-form" class="hidden">
+            <p class="subtitle">Join us to empower your farming journey.</p>
+            
+            <form action="#">
+                <div class="input-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Kunjan Patel" required>
+                </div>
+                <div class="input-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" placeholder="farmer@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="signup-password">Create Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a strong password" required>
+                </div>
+                <button type="submit" class="btn">Create Account</button>
+            </form>
+
+            <p class="toggle-link">
+                Already have an account? <a href="#" onclick="toggleForm()">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function toggleForm() {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            
+            if (loginForm.classList.contains('hidden')) {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Prices - AgriSmart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- GLOBAL STYLES (Matching your Theme) --- */
+        :root { --primary: #2ecc71; --dark: #27ae60; --bg: #f9fbf9; --text: #333; }
+        body { margin: 0; font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); }
+
+        /* --- NAVBAR --- */
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo { font-size: 24px; font-weight: 700; color: var(--primary); }
+        .nav-links a { margin-left: 30px; text-decoration: none; color: #555; font-weight: 500; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- MAIN CONTAINER --- */
+        .container { max-width: 1000px; margin: 50px auto; padding: 20px; }
+        
+        .header { text-align: center; margin-bottom: 40px; }
+        .header h1 { color: #2c3e50; font-size: 36px; margin-bottom: 10px; }
+        .header p { color: #666; font-size: 16px; }
+
+        /* --- SEARCH & FILTER --- */
+        .controls {
+            display: flex;
+            gap: 15px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .filter-select {
+            padding: 12px 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .btn-refresh {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-refresh:hover { background: var(--dark); }
+
+        /* --- MARKET TABLE --- */
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        
+        thead { background: #f8f9fa; border-bottom: 2px solid #eee; }
+        th { padding: 15px 20px; text-align: left; font-weight: 600; color: #555; }
+        
+        td { padding: 15px 20px; border-bottom: 1px solid #f1f1f1; color: #333; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #f9fbf9; }
+
+        .price-tag { font-weight: 700; color: #2c3e50; }
+        
+        .trend-up { color: #2ecc71; font-size: 14px; margin-left: 5px; }
+        .trend-down { color: #e74c3c; font-size: 14px; margin-left: 5px; }
+
+        .commodity-icon { 
+            width: 30px; height: 30px; 
+            background: #eafff2; 
+            border-radius: 50%; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center;
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+   
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-seedling"></i> NextGen AgriSupport</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="doctor.html">Crop Doctor</a>
+            <a href="weather.html">Weather</a>
+            <a href="market.html" style="color: var(--primary);">Market Prices</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-rupee-sign"></i> Live Mandi Prices</h1>
+            <p>Real-time updates from APMCs across Gujarat & Maharashtra.</p>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search for Crop (e.g. Wheat, Rice)..." onkeyup="filterTable()">
+            
+            <select id="cityFilter" class="filter-select" onchange="filterTable()">
+                <option value="All">All Markets</option>
+                <option value="Ahmedabad">Ahmedabad</option>
+                <option value="Rajkot">Rajkot</option>
+                <option value="Pune">Pune</option>
+                <option value="Surat">Surat</option>
+            </select>
+
+            <button class="btn-refresh" onclick="refreshData()">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table id="marketTable">
+                <thead>
+                    <tr>
+                        <th>Commodity</th>
+                        <th>Market (APMC)</th>
+                        <th>Min Price (₹/Qt)</th>
+                        <th>Max Price (₹/Qt)</th>
+                        <th>Trend</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Mock Data Database (Simulating an API Response)
+        const marketData = [
+            { crop: "Wheat", market: "Ahmedabad", min: 2200, max: 2450, trend: "up" },
+            { crop: "Rice (Basmati)", market: "Pune", min: 5500, max: 6200, trend: "up" },
+            { crop: "Cotton", market: "Rajkot", min: 7800, max: 8200, trend: "down" },
+            { crop: "Onion", market: "Nashik", min: 1200, max: 1500, trend: "down" },
+            { crop: "Tomato", market: "Surat", min: 1800, max: 2100, trend: "up" },
+            { crop: "Potato", market: "Ahmedabad", min: 900, max: 1100, trend: "stable" },
+            { crop: "Soybean", market: "Indore", min: 4200, max: 4500, trend: "up" },
+            { crop: "Bajra", market: "Jaipur", min: 1950, max: 2100, trend: "down" },
+            { crop: "Groundnut", market: "Rajkot", min: 5600, max: 6000, trend: "up" },
+            { crop: "Maize", market: "Pune", min: 2100, max: 2300, trend: "stable" },
+        ];
+
+        const tbody = document.getElementById('tableBody');
+
+        // Function to render table
+        function renderTable(data) {
+            tbody.innerHTML = "";
+            data.forEach(item => {
+                let trendIcon = '';
+                if(item.trend === 'up') trendIcon = '<i class="fas fa-arrow-up trend-up"></i>';
+                else if(item.trend === 'down') trendIcon = '<i class="fas fa-arrow-down trend-down"></i>';
+                else trendIcon = '<i class="fas fa-minus" style="color:#aaa; font-size:12px; margin-left:5px;"></i>';
+
+                const row = `
+                    <tr>
+                        <td>
+                            <span class="commodity-icon"><i class="fas fa-leaf"></i></span>
+                            <b>${item.crop}</b>
+                        </td>
+                        <td>${item.market}</td>
+                        <td>₹${item.min}</td>
+                        <td class="price-tag">₹${item.max}</td>
+                        <td>${trendIcon}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Initial Load
+        renderTable(marketData);
+
+        // Filter Function
+        function filterTable() {
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+            const cityVal = document.getElementById('cityFilter').value;
+
+            const filteredData = marketData.filter(item => {
+                const matchesSearch = item.crop.toLowerCase().includes(searchVal);
+                const matchesCity = cityVal === "All" || item.market === cityVal;
+                return matchesSearch && matchesCity;
+            });
+
+            renderTable(filteredData);
+        }
+
+        // Refresh Animation
+        function refreshData() {
+            const btn = document.querySelector('.btn-refresh i');
+            btn.style.transition = "transform 0.5s";
+            btn.style.transform = "rotate(360deg)";
+            
+            // Randomly update a price to show "Live" nature
+            marketData.forEach(item => {
+                item.max += Math.floor(Math.random() * 50) - 25; 
+            });
+            
+            setTimeout(() => {
+                btn.style.transform = "rotate(0deg)";
+                filterTable(); // Re-render with new prices
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
